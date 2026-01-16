@@ -1,5 +1,4 @@
-﻿USE master
-CREATE DATABASE BlogPostDemo 
+﻿CREATE DATABASE BlogPostDemo 
 
 GO
 

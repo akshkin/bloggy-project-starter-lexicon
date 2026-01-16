@@ -7,7 +7,9 @@ namespace Bloggy.Demo
 {
     public class DataAccess
     {
-        private const string connectionString = "Server=(localdb)\\mssqllocaldb; Database=BlogPostDemo";
+        private const string connectionString = "Server=(localdb)\\mssqllocaldb; Database=BlogPostDemo;Integrated Security=True;Trusted_Connection=True";
+        //private const string connectionString = "Server=(localdb)\\mssqllocaldb;DatIntegrated Security=True;Trusted_Connection=True";
+
         //private const string connectionString = @"Server=(localdb)\mssqllocaldb; Database=BlogPostDemo";
 
         //public List<BlogPost> GetAllBlogPostsBrief()
@@ -42,6 +44,7 @@ namespace Bloggy.Demo
 
         public List<BlogPost> GetAllBlogPostsBrief()
         {
+
             string sqlString = "SELECT Id, Author, Title FROM BlogPost";
 
             SqlConnection connection = new SqlConnection(connectionString);
@@ -117,5 +120,31 @@ namespace Bloggy.Demo
             connection.Close();
         }
 
+        public void CreateNewBlogPost(BlogPost blogPost) 
+        {
+            string sqlString = "INSERT INTO BlogPost VALUES(@Title, @Author)";
+            SqlConnection connection = new SqlConnection(connectionString);
+            SqlCommand command = new SqlCommand(sqlString, connection);
+
+            command.Parameters.AddWithValue("@Title", blogPost.Title);
+            command.Parameters.AddWithValue("@Author", blogPost.Author);
+            connection.Open();
+            command.ExecuteNonQuery();
+            connection.Close();
+
+        }
+
+        public void DeleteBlogPost(int id) 
+        {
+            string sqlString = "DELETE FROM BlogPost Where Id = @Id ";
+            SqlConnection connection = new SqlConnection(connectionString);
+            SqlCommand command = new SqlCommand(sqlString, connection);
+
+            command.Parameters.AddWithValue("@Id", id);
+
+            connection.Open();
+            command.ExecuteNonQuery();
+            connection.Close();
+        }
     }
 }
